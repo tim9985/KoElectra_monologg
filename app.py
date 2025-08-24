@@ -153,8 +153,12 @@ def analyze_emotion():
     print(f"최종 결과: {emoji if emoji is not None else '중립'}")
     print("----------------")
 
-    # 여기서 emoji와 텍스트 '따로' 보내줌
-    return jsonify({"text": sentence, "emoji": emoji, "result": result_text})
+    # ❗ 수정된 부분: "topEmotion" 키와 값(first_sentiment)을 추가합니다.
+    return jsonify({
+        "text": sentence,
+        "emoji": emoji,
+        # "topEmotion": first_sentiment  # <-- 이 부분을 추가해주세요!
+    })
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)
